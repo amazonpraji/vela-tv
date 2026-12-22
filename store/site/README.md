@@ -32,7 +32,7 @@ The files in `docs/` are published by GitHub Pages from the `main` branch (`/doc
 2. Regenerate the site:
 
    ```powershell
-   node D:\IPTV\store\site\generate-site.mjs
+   node .\store\site\generate-site.mjs
    ```
 
    The script also refreshes `docs/index.html` (version and date line, icon and feature graphic).

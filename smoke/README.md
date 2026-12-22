@@ -76,17 +76,17 @@ runs against the debug APK and against the signed, R8-minified release APK (`-Ap
 
 ```powershell
 # 1. fixture server (playlist, XMLTV guide, one logo, one 404 logo) on :8765
-node D:\IPTV\smoke\server\server.js
+node .\smoke\server\server.js
 
 # 2. boot the emulator (headless is fine; UI hierarchy is read over adb)
 & "$env:ANDROID_HOME\emulator\emulator.exe" -avd vela_smoke37 -no-window -no-snapshot -no-boot-anim -no-audio -gpu swiftshader_indirect
 
 # 3. drive the app — debug APK (default)
-powershell -NoProfile -ExecutionPolicy Bypass -File D:\IPTV\smoke\ui-smoke.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\smoke\ui-smoke.ps1
 
 #    or the signed release APK (run-as steps are skipped automatically)
-powershell -NoProfile -ExecutionPolicy Bypass -File D:\IPTV\smoke\ui-smoke.ps1 `
-  -Apk D:\IPTV\app\build\outputs\apk\release\app-release.apk
+powershell -NoProfile -ExecutionPolicy Bypass -File .\smoke\ui-smoke.ps1 `
+  -Apk .\app\build\outputs\apk\release\app-release.apk
 ```
 
 The script uninstalls any previous install first (debug and release APKs are signed with different

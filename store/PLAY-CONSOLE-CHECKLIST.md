@@ -89,12 +89,13 @@ way: upload the contents of `docs/`.
 > Legal and at the public URL listed on Vela TV's Google Play listing"). The Play listing field is
 > the one Play checks at review time.
 
-## 2. Replace the placeholder owner and contact
+## 2. Confirm publisher details
 
 The legal documents and the listing currently name **Vela TV** as the publisher and
-`privacy@velatv.app` as the contact. `privacy@velatv.app` is a placeholder; before publishing:
+`contact@netrostack.com` as the contact. Before publishing:
 
-1. Edit `store/legal/config.json` (`developerName`, `contactEmail`, and optionally `effectiveDate`).
+1. Confirm `developerName` and `contactEmail` in `store/legal/config.json` are the details you want
+   published, and set `effectiveDate` to the publication date.
 2. Run `node store/legal/generate-legal.mjs`.
 3. Commit the regenerated `docs/legal/*`, `app/src/main/assets/legal/*` and rebuild the app so the
    in-app **Legal** screen shows the same text.
@@ -220,20 +221,19 @@ ships no content and collects no data, but re-run the guard before every submiss
 .\build.ps1 :app:assembleRelease :app:bundleRelease
 
 # Compliance guard (rule pack v2.5.7) — run from Git Bash
-#   bash <app-store-compliance>/agent-os/hooks/app-store-compliance-guard.sh /d/IPTV
+#   bash <app-store-compliance>/agent-os/hooks/app-store-compliance-guard.sh "$PWD"
 
 # Semantic emulator smoke test (debug, then release)
-powershell -NoProfile -ExecutionPolicy Bypass -File D:\IPTV\smoke\ui-smoke.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File D:\IPTV\smoke\ui-smoke.ps1 -Apk D:\IPTV\app\build\outputs\apk\release\app-release.apk
+powershell -NoProfile -ExecutionPolicy Bypass -File .\smoke\ui-smoke.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\smoke\ui-smoke.ps1 -Apk .\app\build\outputs\apk\release\app-release.apk
 ```
 
 The compliance guard needs a real `python3` on `PATH` to read `.app-review-readiness.json` and the
 regulatory deadline list (the Windows Store `python3` alias is not an interpreter). Without one
 the guard reports `critical MANUAL-READINESS-UNREAD` for the readiness file and skips the deadline
-report. On this machine the guard was run from Git Bash with a portable CPython 3.12 (the
-embeddable zip from python.org) prepended to `PATH`:
-`PATH="/c/Users/japra/AppData/Local/Temp/opencode/play-tools/pyshim:$PATH" bash <guard.sh> /d/IPTV`.
-Either install Python 3 or keep that shim available; if you cannot, delete
+report. Run the guard from the repository root with `$PWD` as its repository path. If using a
+non-standard Python installation, add its `bin` directory to `PATH`. Either install Python 3 or
+keep that interpreter available; if you cannot, delete
 `.app-review-readiness.json` and the guard falls back to the non-blocking "Manual checks … Not
 attested" note.
 

@@ -9,30 +9,15 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+$gradleWrapper = Join-Path $PSScriptRoot 'gradlew.bat'
 
-$toolchain = 'D:\tools\android-toolchain'
-$jdk = Join-Path $toolchain 'jdk\jdk-21.0.13.1+2'
-$sdk = Join-Path $toolchain 'sdk'
-$gradle = Join-Path $toolchain 'gradle\gradle-9.9.4\bin\gradle.bat'
-
-if (Test-Path $jdk) {
-    $env:JAVA_HOME = $jdk
-    $env:Path = "$jdk\bin;$env:Path"
-}
-if (Test-Path $sdk) {
-    $env:ANDROID_HOME = $sdk
-    $env:ANDROID_SDK_ROOT = $sdk
-    $env:Path = "$env:Path;$sdk\platform-tools"
+if (-not (Test-Path -LiteralPath $gradleWrapper -PathType Leaf)) {
+    throw "Gradle wrapper not found: $gradleWrapper"
 }
 
 Push-Location $PSScriptRoot
 try {
-    if (Test-Path $gradle) {
-        & $gradle @Tasks --console=plain
-    }
-    else {
-        & (Join-Path $PSScriptRoot 'gradlew.bat') @Tasks --console=plain
-    }
+    & $gradleWrapper @Tasks --console=plain
     exit $LASTEXITCODE
 }
 finally {

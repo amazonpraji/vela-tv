@@ -36,7 +36,7 @@ git clone --depth 1 https://github.com/nisrulz/app-privacy-policy-generator `
   "$env:TEMP\opencode\play-tools\app-privacy-policy-generator"
 
 # Regenerate after editing store/legal/config.json or either addendum
-node D:\IPTV\store\legal\generate-legal.mjs
+node .\store\legal\generate-legal.mjs
 ```
 
 Optional environment variables:
@@ -56,13 +56,12 @@ After regenerating:
 3. Re-run the compliance guard — `GOOGLE-MISSING-PRIVACY-POLICY` and the store metadata checks
    read these files.
 
-## Before publishing: replace the placeholder contact
+## Before publishing: confirm publisher details
 
 `config.json` currently uses **Vela TV** as the developer/publisher (`developerName`) and
-**`privacy@velatv.app`** as the contact e-mail (`contactEmail`). `privacy@velatv.app` is a
-placeholder — replace it with a mailbox you control (and `developerName` with your legal name or
-company if different), set `effectiveDate` to the day you publish, regenerate, and rebuild the
-app. Then update any mentions in `store/listing.md`,
+**`contact@netrostack.com`** as the contact e-mail (`contactEmail`). Before publishing, verify that
+these are the details you want public, set `effectiveDate` to the publication date, regenerate, and
+rebuild the app. Then update any corresponding mentions in `store/listing.md`,
 `store/data-safety.md`, `store/review-notes.md` and Play Console.
 
 ## Publishing the pages

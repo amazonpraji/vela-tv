@@ -2,20 +2,43 @@
 # Prerequisite: an emulator is online and smoke\server\server.js is serving fixtures on :8765.
 #
 # Usage:
-#   powershell -NoProfile -ExecutionPolicy Bypass -File D:\IPTV\smoke\ui-smoke.ps1
-#   powershell -NoProfile -ExecutionPolicy Bypass -File D:\IPTV\smoke\ui-smoke.ps1 -Apk D:\IPTV\app\build\outputs\apk\release\app-release.apk
+#   .\smoke\ui-smoke.ps1
+#   .\smoke\ui-smoke.ps1 -Apk .\app\build\outputs\apk\release\app-release.apk
 #
 # Debug builds are debuggable, so the script also inspects SharedPreferences through `run-as`
 # (to prove playlists, favourites and recents are stored as Keystore ciphertext). On a release
 # APK `run-as` is refused and those steps are skipped; everything else (UI, permission flow,
 # legal screen, persistence across a cold restart) runs the same way.
 param(
-    [string]$Apk = 'D:\IPTV\app\build\outputs\apk\debug\app-debug.apk'
+    [string]$Apk
 )
 $ErrorActionPreference = 'Continue'
-$adb = 'D:\tools\android-toolchain\sdk\platform-tools\adb.exe'
-$out = 'D:\IPTV\smoke'
-$apk = $Apk
+$repoRoot = Split-Path -Parent $PSScriptRoot
+if ([string]::IsNullOrWhiteSpace($Apk)) {
+    $Apk = Join-Path $repoRoot 'app/build/outputs/apk/debug/app-debug.apk'
+}
+if (-not (Test-Path -LiteralPath $Apk -PathType Leaf)) {
+    throw "APK not found: $Apk"
+}
+$apk = (Resolve-Path -LiteralPath $Apk).Path
+$out = $PSScriptRoot
+$adb = $null
+$adbCommand = Get-Command adb -ErrorAction SilentlyContinue
+if ($adbCommand -and $adbCommand.CommandType -eq 'Application') {
+    $adb = $adbCommand.Source
+}
+if (-not $adb) {
+    $sdk = if ($env:ANDROID_SDK_ROOT) { $env:ANDROID_SDK_ROOT } else { $env:ANDROID_HOME }
+    if ($sdk) {
+        $sdkAdb = Join-Path $sdk 'platform-tools/adb.exe'
+        if (Test-Path -LiteralPath $sdkAdb -PathType Leaf) {
+            $adb = $sdkAdb
+        }
+    }
+}
+if (-not $adb) {
+    throw 'adb was not found on PATH or under ANDROID_SDK_ROOT / ANDROID_HOME.'
+}
 $script:failures = 0
 $script:skipped = 0
 
@@ -463,8 +486,8 @@ $x = ScrollToText 'kept by the Android Keystore'
 Check 'privacy addendum describes what is stored on the device' $headingSeen
 Check 'privacy addendum explains on-device Keystore-encrypted storage' (@(Texts $x | Where-Object { $_ -like '*kept by the Android Keystore*' }).Count -ge 1)
 
-$x = ScrollToText 'Effective date: 2026-12-22. Contact: privacy@velatv.app.'
-Check 'privacy addendum ends with the effective date and contact email' (@(Texts $x | Where-Object { $_ -like 'Effective date: 2026-12-22. Contact: privacy@velatv.app.*' }).Count -eq 1)
+$x = ScrollToText 'Effective date: 2026-12-22. Contact: contact@netrostack.com.'
+Check 'privacy addendum ends with the effective date and contact email' (@(Texts $x | Where-Object { $_ -like 'Effective date: 2026-12-22. Contact: contact@netrostack.com.*' }).Count -eq 1)
 Check 'privacy addendum bullets render bold/code without raw Markdown' (-not (HasRawMarkdown $x))
 $x = ScrollToText 'App Privacy Policy Generator'
 Check 'generator attribution line is rendered as text, not raw Markdown' ((HasText $x 'App Privacy Policy Generator' $true) -and -not (HasRawMarkdown $x))
@@ -484,8 +507,8 @@ $x = ScrollToText 'Vela TV is a player only' 40
 Check 'terms addendum explains that Vela TV is a player only' (@(Texts $x | Where-Object { $_ -like 'Vela TV is a media player.*' }).Count -eq 1)
 $x = ScrollToText 'no in-app purchases' 40
 Check 'terms addendum states the app is free with no in-app purchases' (@(Texts $x | Where-Object { $_ -like '*free, contains no advertising and has no in-app purchases*' }).Count -eq 1)
-$x = ScrollToText 'Effective date: 2026-12-22. Contact: privacy@velatv.app.' 40
-Check 'terms addendum ends with the effective date and contact email' (HasText $x 'Effective date: 2026-12-22. Contact: privacy@velatv.app.' $true)
+$x = ScrollToText 'Effective date: 2026-12-22. Contact: contact@netrostack.com.' 40
+Check 'terms addendum ends with the effective date and contact email' (HasText $x 'Effective date: 2026-12-22. Contact: contact@netrostack.com.' $true)
 Check 'terms addendum renders without raw Markdown' (-not (HasRawMarkdown $x))
 
 TapText 'Back'

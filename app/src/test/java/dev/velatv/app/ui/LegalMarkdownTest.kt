@@ -64,7 +64,7 @@ class LegalMarkdownTest {
         assertTrue(LegalBlock.Heading(1, "Additional Disclosures for Vela TV") in blocks)
         assertTrue(LegalBlock.Heading(2, "Information stored only on your device") in blocks)
         assertTrue(blocks.any { it is LegalBlock.Bullet && it.text.contains("ACCESS_LOCAL_NETWORK") })
-        assertTrue(blocks.any { it is LegalBlock.Paragraph && it.text.contains("privacy@velatv.app") })
+        assertTrue(blocks.any { it is LegalBlock.Paragraph && it.text.contains("contact@netrostack.com") })
         assertTrue(blocks.none { it is LegalBlock.Paragraph && it.text.startsWith("{{") })
     }
 
