@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vela TV - Release log</title>
+  <meta name="description" content="Release log for Vela TV, a free, ad-free IPTV player for Android TV and Android phones.">
+  <link rel="canonical" href="https://amazonpraji.github.io/vela-tv/log.html">
+  <link rel="icon" type="image/png" href="./assets/app-icon.png">
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto; padding: 2.5rem 1.25rem 3.5rem; max-width: 860px;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px; line-height: 1.65; color: #1f2937; background: #ffffff;
+    }
+    header.vela-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.75rem; padding-bottom: 1rem; border-bottom: 2px solid #3b82f6; }
+    header.vela-header .vela-mark { width: 34px; height: 34px; flex: none; }
+    header.vela-header .vela-name { font-size: 1.15rem; font-weight: 700; color: #0b1020; letter-spacing: 0.01em; }
+    header.vela-header nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.9rem; }
+    a { color: #1d4ed8; }
+    strong { color: #0b1020; }
+    h1 { font-size: 1.9rem; line-height: 1.25; color: #0b1020; margin: 2rem 0 0.75rem; }
+    h2 { font-size: 1.4rem; line-height: 1.3; color: #0b1020; margin: 2rem 0 0.6rem; }
+    h3 { font-size: 1.12rem; color: #0b1020; margin: 1.4rem 0 0.4rem; }
+    p { margin: 0.6rem 0; }
+    ul { margin: 0.6rem 0 0.9rem; padding-left: 1.4rem; }
+    li { margin: 0.35rem 0; }
+    code { font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 0.92em; background: #f1f5f9; padding: 0.1em 0.35em; border-radius: 4px; }
+    footer.vela-footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; font-size: 0.88rem; color: #6b7280; }
+    .hero { display: flex; align-items: center; gap: 1.35rem; margin-top: 0.5rem; }
+    .hero h1 { margin: 0; }
+    .hero-icon { width: 96px; height: 96px; border-radius: 22px; flex: none; box-shadow: 0 6px 18px rgba(11, 16, 32, 0.18); }
+    .tagline { font-size: 1.12rem; color: #374151; margin: 0.35rem 0 0.5rem; }
+    .meta { color: #6b7280; font-size: 0.92rem; margin: 0.35rem 0 0; }
+    .lead { font-size: 1.05rem; color: #374151; }
+    .feature { display: block; width: 100%; height: auto; border-radius: 16px; margin: 1.75rem 0 1.5rem; border: 1px solid #e2e8f0; }
+    .vela-cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 1.75rem 0 0.5rem; }
+    .vela-card { display: block; text-decoration: none; padding: 1.2rem 1.3rem; border: 1px solid #dbe3ef; border-radius: 14px; color: inherit; background: #f8fafc; }
+    .vela-card:hover { border-color: #3b82f6; background: #eff6ff; }
+    .vela-card strong { display: block; font-size: 1.08rem; margin-bottom: 0.3rem; }
+    .vela-card span { color: #4b5563; font-size: 0.95rem; }
+    .release { border-top: 1px solid #e2e8f0; padding-top: 1.6rem; margin-top: 1.6rem; }
+    .release:first-of-type { border-top: none; padding-top: 0.25rem; margin-top: 0.75rem; }
+    .release-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.65rem; }
+    .release-head h2 { margin: 0; font-size: 1.5rem; }
+    .release-head time { color: #6b7280; font-size: 0.92rem; }
+    .release-badge { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; background: #dbeafe; color: #1d4ed8; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+    .release-lead { font-size: 1.02rem; color: #374151; margin: 0.6rem 0 0.25rem; }
+    .note { color: #4b5563; font-size: 0.92rem; }
+    @media (max-width: 620px) {
+      body { padding: 1.5rem 1rem 2.5rem; }
+      header.vela-header nav { display: none; }
+      .hero { align-items: flex-start; }
+      .hero-icon { width: 72px; height: 72px; border-radius: 17px; }
+    }
+</style>
+</head>
+<body>
+<header class="vela-header"><svg class="vela-mark" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="22" fill="#0B1020"/><rect x="22" y="30" width="64" height="48" rx="6" fill="#3B82F6"/><rect x="30" y="40" width="44" height="28" rx="4" fill="#0B1020"/><path d="M48 46l16 8-16 8z" fill="#FFFFFF"/></svg><span class="vela-name">Vela TV</span><nav><a href="./index.html">Home</a><a href="./legal/privacy-policy.html">Privacy Policy</a><a href="./legal/terms-and-conditions.html">Terms &amp; Conditions</a><a href="https://github.com/amazonpraji/vela-tv">GitHub</a></nav></header>
+<h1>Release log</h1>
+<p class="lead">Every Vela TV release, newest first. The same history is kept in <a href="https://github.com/amazonpraji/vela-tv/blob/main/CHANGELOG.md">CHANGELOG.md</a> in the source repository.</p>
+  <article class="release">
+    <div class="release-head">
+      <h2 id="v1-0-0">v1.0.0</h2>
+      <span class="release-badge">Latest</span>
+      <time datetime="2026-12-22">22 December 2026</time>
+    </div>
+    <p class="release-lead">First public release of Vela TV, a free and ad-free IPTV player for Android TV and Android phones (package <code>dev.velatv.app</code>, versionCode <code>1</code>).</p>
+    <h3>Added</h3>
+    <ul>
+      <li><strong>M3U / M3U8 playlists by URL</strong> with <code>tvg-id</code>, <code>tvg-name</code>, <code>tvg-logo</code>, <code>group-title</code>, <code>tvg-shift</code> and <code>#EXTGRP</code> support.</li>
+      <li><strong>Xtream Codes accounts</strong> (server, username, password) loaded through <code>get_live_categories</code>, <code>get_live_streams</code> and <code>get_short_epg</code>.</li>
+      <li><strong>XMLTV TV guide</strong>: streaming parser, explicit guide URL or Xtream <code>xmltv.php</code> derived automatically, now/next on channel cards, per-channel timeline, programme detail dialog, and a 12-hour on-device guide cache with manual refresh and stale-cache fallback.</li>
+      <li><strong>Channel browser</strong>: category sidebar or filter chips, live search, favourites and recently watched channels.</li>
+      <li><strong>Channel logos</strong> loaded with Coil and a monogram fallback.</li>
+      <li><strong>Player</strong> built on AndroidX Media3 (ExoPlayer) with HLS playback, a buffering indicator, readable error messages with Retry, an in-player channel list, channel zapping from on-screen buttons or TV remote keys, and a Fit / Zoom / Stretch aspect ratio toggle that is remembered between sessions.</li>
+      <li><strong>Android TV and phone layouts</strong>: sidebar-and-grid TV/tablet UI with D-pad focus and a 320×180 TV banner; two-column portrait layout for phones. Every screen draws edge-to-edge and keeps clear of system bars, cutouts and the soft keyboard.</li>
+      <li><strong>Android 17 local-network permission flow</strong>: in-app explanation before the system prompt, &quot;Not now&quot; keeps remote sources working, and an <strong>Open settings</strong> action once Android stops showing the prompt.</li>
+      <li><strong>In-app legal documents</strong>: Privacy Policy and Terms &amp; Conditions rendered natively under <strong>Legal</strong>, with no WebView and no network connection.</li>
+    </ul>
+    <h3>Privacy and security</h3>
+    <ul>
+      <li>No advertising, no accounts, no analytics and no crash-reporting SDKs; Vela TV runs no servers of its own and connects only to the sources you add.</li>
+      <li>Playlists, Xtream credentials, favourites and recents are encrypted on device with AES-256-GCM using a non-exportable Android Keystore key (<code>v1:&lt;iv&gt;:&lt;ciphertext&gt;</code>).</li>
+      <li>Cloud backup and device-to-device transfer are disabled (<code>allowBackup=&quot;false&quot;</code>).</li>
+      <li>Only four permissions are requested: Internet, network state, Android 17 local network access and the wake lock used by the media library.</li>
+    </ul>
+    <h3>Release engineering</h3>
+    <ul>
+      <li>R8 code shrinking and resource shrinking for release builds, with the deobfuscation mapping kept.</li>
+      <li>Signed release APK and Android App Bundle; target SDK 37, minimum SDK 24.</li>
+      <li>27 JVM unit tests and a semantic emulator smoke test run against both the debug and the signed release builds.</li>
+      <li>Google Play compliance guard (rule pack v2.5.7): <code>critical=0 high=0 medium=1</code>, where the single medium is the closed-testing reminder for new personal developer accounts.</li>
+    </ul>
+  </article>
+<footer class="vela-footer">Vela TV is free and ad-free. Contact: <a href="mailto:privacy@velatv.app">privacy@velatv.app</a>.</footer>
+</body>
+</html>

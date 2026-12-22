@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive launcher icon foreground: blue TV with a play button inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- TV body -->
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M29,32h50a7,7 0,0 1,7 7v30a7,7 0,0 1,-7 7h-50a7,7 0,0 1,-7 -7v-30a7,7 0,0 1,7 -7z" />
+    <!-- Screen -->
+    <path
+        android:fillColor="#0B1020"
+        android:pathData="M37,41h34a4,4 0,0 1,4 4v18a4,4 0,0 1,-4 4h-34a4,4 0,0 1,-4 -4v-18a4,4 0,0 1,4 -4z" />
+    <!-- Play triangle -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48,47l14,7l-14,7z" />
+</vector>

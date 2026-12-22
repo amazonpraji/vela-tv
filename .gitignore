@@ -1,0 +1,21 @@
+*.iml
+.gradle/
+.kotlin/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.keystore
+*.jks
+/app/release/
+# Local upload keystore and its passwords: never commit these.
+/keystore/
+keystore.properties
+# uiautomator dumps written by smoke/ui-smoke.ps1 on every run
+/smoke/*.xml

@@ -1,0 +1,23 @@
+{
+  "build": "Vela TV 1.0.0 (1), dev.velatv.app",
+  "checked_on": "2026-12-22",
+  "enforce": false,
+  "checks": {
+    "demo_account": "n/a",
+    "live_backend": "n/a",
+    "review_notes": "pass",
+    "screenshots_match_build": "todo",
+    "account_deletion_device_test": "n/a",
+    "privacy_labels_match_runtime": "pass",
+    "iap_reachable_by_reviewer": "n/a"
+  },
+  "notes": {
+    "demo_account": "Vela TV has no accounts, login or subscription; every feature is available on first launch.",
+    "live_backend": "No developer-operated backend exists. The app loads only the playlist, guide and stream URLs the user adds. store/review-notes.md includes a public HLS test playlist for reviewers.",
+    "review_notes": "store/review-notes.md lists the tap path to every feature (playlist, permission rationale, guide, programme dialog, player, channel overlay, aspect ratio, Legal) and a public test playlist. The semantic emulator smoke run on the signed release APK walked every path: 97 passed, 0 failed, 3 skipped (the run-as-only storage/cache checks).",
+    "screenshots_match_build": "Pending: this build host cannot capture emulator pixels (black framebuffer), so real-device phone and Android TV screenshots must be captured from app-release.apk before upload. Set to pass once they are uploaded.",
+    "account_deletion_device_test": "No accounts exist and no data leaves the device. All local data is removed by clearing app storage or uninstalling (documented in the Privacy Policy addendum).",
+    "privacy_labels_match_runtime": "store/data-safety.md answers 'No collection' and was checked against the signed release build (semantic smoke run on the full Android 17.0 emulator image: only the user-configured fixture URLs are contacted, no account, legal screen shows the bundled policy and terms), the merged release manifest permissions (INTERNET, ACCESS_NETWORK_STATE, ACCESS_LOCAL_NETWORK, plus WAKE_LOCK contributed by Media3 ExoPlayer and the signature-level DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION from androidx.core — neither reaches user data) and the dependency list (no ads, analytics, crash-reporting or attribution SDKs). Re-check whenever an SDK or permission is added.",
+    "iap_reachable_by_reviewer": "Vela TV is free with no in-app purchases or subscriptions, so there is nothing for a reviewer to buy."
+  }
+}

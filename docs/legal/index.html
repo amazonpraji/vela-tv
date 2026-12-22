@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vela TV - Legal</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto; padding: 2.5rem 1.25rem 3.5rem; max-width: 820px;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px; line-height: 1.65; color: #1f2937; background: #ffffff;
+    }
+    header.vela-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.75rem; padding-bottom: 1rem; border-bottom: 2px solid #3b82f6; }
+    header.vela-header .vela-mark { width: 34px; height: 34px; flex: none; }
+    header.vela-header .vela-name { font-size: 1.15rem; font-weight: 700; color: #0b1020; letter-spacing: 0.01em; }
+    header.vela-header nav { margin-left: auto; display: flex; gap: 1rem; font-size: 0.9rem; }
+    a { color: #1d4ed8; }
+    strong { color: #0b1020; }
+    h1 { font-size: 1.9rem; line-height: 1.25; color: #0b1020; margin: 2.25rem 0 0.75rem; }
+    h2 { font-size: 1.4rem; line-height: 1.3; color: #0b1020; margin: 2rem 0 0.6rem; }
+    h3 { font-size: 1.12rem; color: #0b1020; margin: 1.5rem 0 0.4rem; }
+    p { margin: 0.6rem 0; }
+    ul { margin: 0.6rem 0 0.9rem; padding-left: 1.4rem; }
+    li { margin: 0.35rem 0; }
+    code { font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 0.92em; background: #f1f5f9; padding: 0.1em 0.35em; border-radius: 4px; }
+    hr { border: none; border-top: 1px solid #e2e8f0; margin: 2.5rem 0 1.25rem; }
+    footer.vela-footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; font-size: 0.88rem; color: #6b7280; }
+    @media (max-width: 560px) { body { padding: 1.5rem 1rem 2.5rem; } header.vela-header nav { display: none; } }
+    @media print { body { max-width: none; padding: 0; } header.vela-header nav { display: none; } }
+
+    .vela-cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 2rem; }
+    .vela-card { display: block; text-decoration: none; padding: 1.25rem 1.35rem; border: 1px solid #dbe3ef; border-radius: 14px; color: inherit; background: #f8fafc; }
+    .vela-card:hover { border-color: #3b82f6; background: #eff6ff; }
+    .vela-card strong { display: block; font-size: 1.12rem; margin-bottom: 0.3rem; }
+    .vela-card span { color: #4b5563; font-size: 0.95rem; }
+    .vela-lead { font-size: 1.05rem; color: #374151; }
+  </style>
+</head>
+<body>
+<header class="vela-header"><svg class="vela-mark" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="22" fill="#0B1020"/><rect x="22" y="30" width="64" height="48" rx="6" fill="#3B82F6"/><rect x="30" y="40" width="44" height="28" rx="4" fill="#0B1020"/><path d="M48 46l16 8-16 8z" fill="#FFFFFF"/></svg><span class="vela-name">Vela TV</span><nav><a href="../index.html">Home</a><a href="./privacy-policy.html">Privacy Policy</a><a href="./terms-and-conditions.html">Terms &amp; Conditions</a><a href="../log.html">Release log</a><a href="https://github.com/amazonpraji/vela-tv">GitHub</a></nav></header>
+<h1>Vela TV - Legal</h1>
+<p class="vela-lead">Vela TV is a free, ad-free IPTV player for Android TV and Android phones. It ships no channels or playlists, has no accounts, no advertising and no analytics, and keeps your playlists and viewing preferences on your device.</p>
+<div class="vela-cards">
+  <a class="vela-card" href="./privacy-policy.html"><strong>Privacy Policy</strong><span>What the app stores on your device, which network connections it makes, and the permissions it requests.</span></a>
+  <a class="vela-card" href="./terms-and-conditions.html"><strong>Terms &amp; Conditions</strong><span>The terms that apply when you use Vela TV, including your responsibility for the sources you add.</span></a>
+  <a class="vela-card" href="../log.html"><strong>Release log</strong><span>Every Vela TV version, what changed in it and when it was released.</span></a>
+  <a class="vela-card" href="https://github.com/amazonpraji/vela-tv"><strong>Source code</strong><span>Vela TV is built in the open on GitHub with Kotlin, Jetpack Compose and Media3.</span></a>
+</div>
+<footer class="vela-footer">Effective 2026-12-22. Contact: <a href="mailto:privacy@velatv.app">privacy@velatv.app</a>.</footer>
+</body>
+</html>
