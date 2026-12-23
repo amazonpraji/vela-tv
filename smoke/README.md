@@ -97,7 +97,9 @@ The emulator reaches the host fixture server at `http://10.0.2.2:8765`.
 
 ## Recorded runs (2026-12-22)
 
-| Log (`smoke/results/`) | Device image | APK | Result |
+Run logs are written to `smoke/results/`, which is git-ignored (not committed).
+
+| Log file (under `smoke/results/`) | Device image | APK | Result |
 | --- | --- | --- | --- |
 | `smoke-debug-android17.log` | Android 17.0 full image, AVD `vela_smoke37` | `app-debug.apk` | 105 passed, 0 failed, 0 skipped |
 | `smoke-release-android17.log` | Android 17.0 full image, AVD `vela_smoke37` | `app-release.apk` (R8, upload-key signed) | 97 passed, 0 failed, 3 skipped (`run-as` checks) |

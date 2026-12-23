@@ -48,21 +48,26 @@ Optional environment variables:
 
 After regenerating:
 
-1. Check the effective date and contact e-mail in `docs/legal/privacy-policy.html` and in the app's
-   **Legal** screen.
+1. Check the effective date, publisher name (`developerName`) and contact e-mail in
+   `docs/legal/privacy-policy.html` and in the app's **Legal** screen.
 2. Rebuild (`.\build.ps1 :app:testDebugUnitTest :app:assembleDebug`); `LegalMarkdownTest` asserts
    that the bundled assets still contain the generator policy plus the Vela TV addendum headings,
    the effective date and the contact e-mail.
 3. Re-run the compliance guard — `GOOGLE-MISSING-PRIVACY-POLICY` and the store metadata checks
    read these files.
 
-## Before publishing: confirm publisher details
+## Publisher details
 
-`config.json` currently uses **Vela TV** as the developer/publisher (`developerName`) and
-**`contact@netrostack.com`** as the contact e-mail (`contactEmail`). Before publishing, verify that
-these are the details you want public, set `effectiveDate` to the publication date, regenerate, and
-rebuild the app. Then update any corresponding mentions in `store/listing.md`,
-`store/data-safety.md`, `store/review-notes.md` and Play Console.
+`config.json` sets the developer/publisher to **`netrostack`** (`developerName`) and the contact
+e-mail to **`contact@netrostack.com`** (`contactEmail`). The generated policy names `netrostack`
+as the Service Provider and operator, and `{{developerName}}` in the addendum (for example in
+`privacy-addendum.md`) is replaced with the same value. `effectiveDate` is `2026-12-22`.
+
+To change these details, edit `store/legal/config.json`, run
+`node store/legal/generate-legal.mjs` and `node store/site/generate-site.mjs`, then run the tests,
+rebuild the app, and update the matching strings in `store/listing.md`, Play Console (developer
+name, store contact e-mail) and the hard-coded assertions in
+`app/src/test/java/dev/velatv/app/ui/LegalMarkdownTest.kt` and `smoke/ui-smoke.ps1`.
 
 ## Publishing the pages
 

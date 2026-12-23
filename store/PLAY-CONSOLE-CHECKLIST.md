@@ -55,7 +55,7 @@ Verified locally on 2026-12-22:
 - `smoke/ui-smoke.ps1` on the lightweight **Android 17.2 `aosp_atd` image** (AVD `vela_smoke`, no
   status bar / soft keyboard / Settings app), debug APK: 103 passed, 0 failed, 3 skipped — the
   **Open settings** tap is verified there as a graceful fallback (no crash, blocked state stays).
-- Recorded logs: `smoke/results/`.
+- Smoke logs: written to `smoke/results/` (git-ignored; not committed).
 - Compliance guard on the clean tree — `critical=0 high=0 medium=1` (only `GOOGLE-12-TESTER-RULE`);
   manual attestations 6/7 (`screenshots_match_build` stays open until real-device screenshots are
   captured; `enforce` is `false` so this is reported, not blocking).
@@ -89,21 +89,22 @@ way: upload the contents of `docs/`.
 > Legal and at the public URL listed on Vela TV's Google Play listing"). The Play listing field is
 > the one Play checks at review time.
 
-## 2. Confirm publisher details
+## 2. Publisher details
 
-The legal documents and the listing currently name **Vela TV** as the publisher and
-`contact@netrostack.com` as the contact. Before publishing:
+The legal documents name **`netrostack`** as the developer/publisher (`developerName` in
+`store/legal/config.json`) and **`contact@netrostack.com`** as the contact (`contactEmail`). Both
+are set in the generated pages (`docs/legal/`), the in-app legal assets and the public site. If
+either changes before submission:
 
-1. Confirm `developerName` and `contactEmail` in `store/legal/config.json` are the details you want
-   published, and set `effectiveDate` to the publication date.
-2. Run `node store/legal/generate-legal.mjs`.
-3. Commit the regenerated `docs/legal/*`, `app/src/main/assets/legal/*` and rebuild the app so the
-   in-app **Legal** screen shows the same text.
-4. Update `store/listing.md`, `store/review-notes.md`, `store/data-safety.md` and the contact
-   e-mail in Play Console if they mention the old address.
+1. Edit `store/legal/config.json` (and `effectiveDate` if the publication date changes).
+2. Run `node store/legal/generate-legal.mjs` and `node store/site/generate-site.mjs`.
+3. Run the unit tests and rebuild the app so the in-app **Legal** screen matches.
+4. Update `store/listing.md` and Play Console (developer name, store contact e-mail), the hard-coded
+   contact assertion in `app/src/test/java/dev/velatv/app/ui/LegalMarkdownTest.kt` and
+   `smoke/ui-smoke.ps1` if the e-mail changes, then commit `docs/` and the regenerated assets.
 
-Do not publish an e-mail address you do not control: it is the address Play and users will use for
-privacy and data-deletion requests.
+`contact@netrostack.com` is the address Play and users will use for privacy and data-deletion
+requests.
 
 ## 3. Create the app in Play Console
 

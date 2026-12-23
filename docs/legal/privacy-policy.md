@@ -1,6 +1,6 @@
 # Privacy Policy
 
-This privacy policy applies to the Vela TV app for mobile devices, together with any related services operated by Vela TV (collectively, the "Application"). Vela TV is hereby referred to as the "Service Provider".
+This privacy policy applies to the Vela TV app for mobile devices, together with any related services operated by netrostack (collectively, the "Application"). netrostack is hereby referred to as the "Service Provider".
 
 ## What information does the Application obtain and how is it used?
 
@@ -56,7 +56,7 @@ This section supplements the Privacy Policy above and describes what the Vela TV
 
 ## Who we are
 
-Vela TV is a free, ad-free IPTV player published by Vela TV ("we", "us"). Vela TV does not operate any channel catalogues, streaming servers, analytics services, advertising networks or user accounts.
+Vela TV is a free, ad-free IPTV player published by netrostack ("we", "us"). Vela TV does not operate any channel catalogues, streaming servers, analytics services, advertising networks or user accounts.
 
 ## Information stored only on your device
 

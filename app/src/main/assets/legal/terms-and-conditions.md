@@ -1,6 +1,6 @@
 # Terms & Conditions
 
-These terms and conditions apply to the Vela TV app for mobile devices, together with any related services operated by Vela TV (collectively, the "Application"). Vela TV is hereby referred to as the "Service Provider".
+These terms and conditions apply to the Vela TV app for mobile devices, together with any related services operated by netrostack (collectively, the "Application"). netrostack is hereby referred to as the "Service Provider".
 
 By downloading or using the Application, you agree to these Terms and Conditions. You should read them carefully before using the Application.
 

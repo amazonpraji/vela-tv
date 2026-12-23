@@ -49,11 +49,10 @@ zapping, and a clean logcat (no `AndroidRuntime` crashes).
 - **Legal in the app**: bundled Privacy Policy and Terms & Conditions rendered natively (Home → **Legal**), no WebView, no network needed
 
 Still manual (see [`store/PLAY-CONSOLE-CHECKLIST.md`](store/PLAY-CONSOLE-CHECKLIST.md)): creating the
-Play Console app and forms, replacing the placeholder
-owner and contact and republishing the pages, capturing real-device screenshots, the closed test, the
-trader/non-trader declaration (due 1 Feb 2027) and the Local Network permission declaration (due
-25 Aug 2027), reviewing the pre-launch report, and verifying real HLS playback on a phone and an
-Android TV device (the fixture streams return HTTP 404 by design).
+Play Console app and forms, capturing real-device screenshots, the closed test, the trader/non-trader
+declaration (due 1 Feb 2027) and the Local Network permission declaration (due 25 Aug 2027),
+reviewing the pre-launch report, and verifying real HLS playback on a phone and an Android TV device
+(the fixture streams return HTTP 404 by design).
 
 ## Roadmap
 
@@ -107,11 +106,12 @@ backup of the Play upload keystore and its credentials.
   time formatting, local-network host classification, playback error messages, and the legal
   Markdown parser / bundled legal assets.
 - Emulator end-to-end smoke test: see `smoke/README.md` (accepts `-Apk <path>` for the release APK).
-  Latest recorded runs are in `smoke/results/`: debug 105/0/0 and release 97/0/3 on the full
-  Android 17.0 image, debug 103/0/3 on the minimal Android 17.2 `aosp_atd` image.
+  The latest verification runs (2026-12-22) passed: debug 105/0/0 and release 97/0/3 on the full
+  Android 17.0 image, debug 103/0/3 on the minimal Android 17.2 `aosp_atd` image. Run logs are
+  written to `smoke/results/`, which is git-ignored.
 
 ## Legal
 
 Vela TV ships no channels, playlists, or content. You supply your own legally obtained playlist / credentials.
 The Privacy Policy and Terms & Conditions are bundled in the app under **Legal** and published from
-`docs/legal/`.
+`docs/legal/`. Publisher: `netrostack` · Contact: `contact@netrostack.com`.

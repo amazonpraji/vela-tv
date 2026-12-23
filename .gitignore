@@ -19,3 +19,5 @@
 keystore.properties
 # uiautomator dumps written by smoke/ui-smoke.ps1 on every run
 /smoke/*.xml
+# local smoke run logs (not committed)
+/smoke/results/

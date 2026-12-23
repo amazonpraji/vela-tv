@@ -168,7 +168,7 @@ function formatDate(iso) {
 }
 
 function footer() {
-  return `<footer class="vela-footer">Vela TV is free and ad-free. Contact: <a href="mailto:${escapeHtml(config.contactEmail)}">${escapeHtml(config.contactEmail)}</a>.</footer>`;
+  return `<footer class="vela-footer">Vela TV is free and ad-free. Published by ${escapeHtml(config.developerName)}. Contact: <a href="mailto:${escapeHtml(config.contactEmail)}">${escapeHtml(config.contactEmail)}</a>.</footer>`;
 }
 
 function logPage(releases) {

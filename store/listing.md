@@ -54,7 +54,7 @@ Vela TV plays the content you point it to. You are responsible for making sure y
 
 - Category: **Video Players & Editors**
 - Tags: Video player, IPTV, Media & video
-- Contact e-mail: the real publisher address (see `store/legal/README.md`)
+- Contact e-mail: `contact@netrostack.com` (publisher `netrostack`; see `store/legal/README.md`)
 - Privacy policy URL: `https://amazonpraji.github.io/vela-tv/legal/privacy-policy.html` (live; see `store/PLAY-CONSOLE-CHECKLIST.md` §1)
 
 ## Graphics

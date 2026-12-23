@@ -604,7 +604,8 @@ function mergeHtml(generatedHtml, addendumHtml, current) {
 function renderAddendum(markdown) {
   return markdown
     .replaceAll("{{effectiveDate}}", config.effectiveDate)
-    .replaceAll("{{contactEmail}}", config.contactEmail);
+    .replaceAll("{{contactEmail}}", config.contactEmail)
+    .replaceAll("{{developerName}}", config.developerName);
 }
 
 function landingPage() {

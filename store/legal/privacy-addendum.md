@@ -4,7 +4,7 @@ This section supplements the Privacy Policy above and describes what the Vela TV
 
 ## Who we are
 
-Vela TV is a free, ad-free IPTV player published by Vela TV ("we", "us"). Vela TV does not operate any channel catalogues, streaming servers, analytics services, advertising networks or user accounts.
+Vela TV is a free, ad-free IPTV player published by {{developerName}} ("we", "us"). Vela TV does not operate any channel catalogues, streaming servers, analytics services, advertising networks or user accounts.
 
 ## Information stored only on your device
 
